@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 128" role="img" aria-labelledby="weighhub-logo-title">
+  <title id="weighhub-logo-title">WeighHub</title>
+  <defs>
+    <linearGradient id="wh-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14b8a6"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+    <g id="wh-mark">
+      <rect x="1.92" y="1.92" width="60.16" height="60.16" rx="13.76" fill="url(#wh-bg)"/>
+      <g fill="#ffffff">
+        <rect x="17.28" y="48.32" width="29.44" height="3.4" rx="1.7"/>
+        <rect x="30.27" y="15.68" width="3.46" height="34.4" rx="1.7"/>
+        <rect x="13.76" y="18.11" width="36.48" height="3.4" rx="1.7"/>
+        <circle cx="32" cy="14.85" r="3.33"/>
+        <rect x="16.06" y="21.1" width="1.16" height="9.4"/>
+        <polygon points="14.85,30.08 18.43,30.08 24.19,37.44 9.09,37.44"/>
+        <rect x="8.74" y="37.44" width="15.8" height="1.6" rx="0.8"/>
+        <rect x="46.78" y="21.1" width="1.16" height="9.4"/>
+        <polygon points="45.57,30.08 49.15,30.08 54.91,37.44 39.81,37.44"/>
+        <rect x="39.46" y="37.44" width="15.8" height="1.6" rx="0.8"/>
+      </g>
+    </g>
+  </defs>
+
+  <use href="#wh-mark" transform="translate(8 8) scale(1.75)"/>
+  <text x="136" y="72" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="-1" fill="#0f172a">WeighHub</text>
+  <text x="138" y="102" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="500" letter-spacing="0.4" fill="#64748b">Weighbridge management</text>
+</svg>

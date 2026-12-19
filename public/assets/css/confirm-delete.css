@@ -1,0 +1,21 @@
+.delete-confirm-backdrop[hidden]{display:none!important}
+.delete-dialog-open{overflow:hidden}
+.delete-confirm-backdrop{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:20px;background:rgb(10 24 30 / 58%);backdrop-filter:blur(3px);animation:delete-backdrop-in .16s ease-out}
+.delete-confirm-dialog{width:min(100%,410px);padding:28px 26px 22px;border:1px solid #e7d7d5;border-radius:16px;background:#fff;color:#18323b;text-align:center;box-shadow:0 24px 80px rgb(8 28 35 / 28%);animation:delete-dialog-in .2s ease-out}
+.delete-confirm-icon{display:grid;width:62px;height:62px;place-items:center;margin:0 auto 15px;border:1px solid #f1c6c1;border-radius:50%;background:#fff1ef;color:#c53d32;font-size:1.55rem}
+.delete-confirm-dialog h2{margin:0;color:#1d3038;font-size:1.22rem;font-weight:800}
+.delete-confirm-dialog p{margin:9px 0 22px;color:#61747b;font-size:.9rem;line-height:1.5}
+.delete-confirm-dialog footer{display:flex;justify-content:center;gap:9px}
+.delete-confirm-dialog footer button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:112px;min-height:40px;padding:8px 14px;border:1px solid #d6e1e2;border-radius:8px;background:#f5f8f8;color:#40575f;font-size:.85rem;font-weight:750;cursor:pointer;transition:transform .15s ease,background .15s ease,border-color .15s ease}
+.delete-confirm-dialog footer button:hover{transform:translateY(-1px)}
+.delete-confirm-dialog footer .delete-confirm-submit{border-color:#c53d32;background:#c53d32;color:#fff}
+.delete-confirm-dialog footer .delete-confirm-submit:hover{border-color:#a92e25;background:#a92e25}
+.delete-confirm-dialog footer button:focus-visible{outline:3px solid #48a99b;outline-offset:2px}
+html.dark-theme .delete-confirm-dialog{border-color:#3c5058;background:#1c2e35;color:#e6eff1}
+html.dark-theme .delete-confirm-dialog h2{color:#f2f7f8}
+html.dark-theme .delete-confirm-dialog p{color:#b1c3c9}
+html.dark-theme .delete-confirm-icon{border-color:#754440;background:#382a2c;color:#ff8f86}
+html.dark-theme .delete-confirm-dialog footer .delete-confirm-cancel{border-color:#40565e;background:#263b43;color:#d6e1e4}
+@keyframes delete-backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes delete-dialog-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.delete-confirm-backdrop,.delete-confirm-dialog{animation:none}.delete-confirm-dialog footer button{transition:none}}

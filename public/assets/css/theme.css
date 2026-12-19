@@ -1,0 +1,203 @@
+:root {
+  color-scheme: light;
+  --ui-bg: #f3f7f6;
+  --ui-surface: #fff;
+  --ui-subtle: #eaf3f1;
+  --ui-ink: #18323b;
+  --ui-muted: #516971;
+  --ui-line: #d7e5e2;
+  --ui-accent: #09645e;
+  --ui-header-bg: linear-gradient(105deg, #f8fcfb, #e3f3ef);
+  --ui-header-divider: #cbded9;
+  --ui-header-ink: #294952;
+  --ui-header-muted: #536d72;
+  --ui-header-hover: #dfeeea;
+  --ui-header-control: #ffffffb8;
+  --ui-header-logout-ink: #942b29;
+  --ui-header-logout-bg: #fff1ed;
+}
+
+:root.dark-theme {
+  color-scheme: dark;
+  --ui-bg: #111b25;
+  --ui-surface: #192833;
+  --ui-subtle: #223641;
+  --ui-ink: #edf6f5;
+  --ui-muted: #b2c6ca;
+  --ui-line: #354d55;
+  --ui-accent: #99e3d3;
+  --ui-header-bg: linear-gradient(105deg, #122e39, #105652);
+  --ui-header-divider: #ffffff36;
+  --ui-header-ink: #edf8f6;
+  --ui-header-muted: #c0ded9;
+  --ui-header-hover: #ffffff1f;
+  --ui-header-control: #ffffff13;
+  --ui-header-logout-ink: #ffe2dd;
+  --ui-header-logout-bg: #331a2445;
+}
+
+:root.color-header {
+  --ui-header-divider: #ffffff45;
+  --ui-header-ink: #fff;
+  --ui-header-muted: #f5fcfa;
+  --ui-header-hover: #19282c40;
+  --ui-header-control: #18273033;
+  --ui-header-logout-ink: #fff;
+  --ui-header-logout-bg: #54242580;
+}
+
+.theme-toggle {
+  display: inline-grid;
+  flex: 0 0 35px;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  border: 1px solid var(--ui-header-divider);
+  border-radius: 9px;
+  background: var(--ui-header-control);
+  color: var(--ui-accent);
+  font-size: 1.18rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.theme-toggle:hover { background: var(--ui-header-hover); }
+.theme-toggle:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
+.theme-icon-moon {
+  position: relative;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: currentColor;
+  mask-image: radial-gradient(circle at 75% 25%, transparent 8px, #000 8.5px);
+}
+.color-header .theme-toggle { color: var(--ui-header-ink); }
+.theme-icon-sun, .dark-theme .theme-icon-moon { display: none; }
+.dark-theme .theme-toggle {
+  border-color: #ffe4a261;
+  background: #ffe4a21c;
+}
+.dark-theme .theme-toggle:hover { background: #ffe4a233; }
+.dark-theme .theme-icon-sun {
+  display: inline;
+  color: #ffe4a2;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+html body:has(> .dashboard-shell),
+html.dark-theme body:has(> .dashboard-shell) {
+  background-color: var(--ui-bg);
+  color: var(--ui-ink);
+}
+
+.theme-simple-header { background: var(--ui-header-bg); color: var(--ui-header-ink); }
+
+html .dashboard-shell .card,
+html .dashboard-shell .dashboard-footer {
+  background-color: var(--ui-surface);
+  color: var(--ui-ink);
+  border-color: var(--ui-line);
+}
+
+.dashboard-shell .dashboard-footer { border-top-color: var(--ui-line) !important; }
+
+.dashboard-shell .back-to-top {
+  right: 20px;
+  bottom: 20px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid #087468;
+  border-radius: 50%;
+  background: #0b766b;
+  color: #fff;
+  box-shadow: 0 5px 16px #0c2d3438;
+  font-size: 1.25rem;
+  line-height: 1;
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.dashboard-shell .back-to-top:hover {
+  transform: translateY(-2px);
+  border-color: #075b53;
+  background: #075f56;
+  color: #fff;
+  box-shadow: 0 8px 19px #0c2d3445;
+}
+
+.dashboard-shell .back-to-top svg { display: block; width: 23px; height: 23px; margin: auto; fill: currentColor; transition: transform .18s ease; }
+.dashboard-shell .back-to-top:hover svg { transform: translateY(-2px); }
+.dashboard-shell .back-to-top:active { transform: scale(.94); }
+.dark-theme .dashboard-shell .back-to-top { border-color: #58b9a8; background: #176c63; color: #effffb; }
+.dark-theme .dashboard-shell .back-to-top:hover { border-color: #8de0d0; background: #208477; color: #fff; }
+
+.dashboard-shell .back-to-top:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+
+html .dashboard-shell .table {
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: var(--ui-subtle);
+  --bs-table-striped-color: var(--ui-ink);
+  --bs-table-hover-bg: var(--ui-subtle);
+  --bs-table-hover-color: var(--ui-ink);
+  color: var(--ui-ink);
+  border-color: var(--ui-line);
+}
+
+.dashboard-shell .table > thead,
+.dashboard-shell .table > thead.table-dark {
+  --bs-table-bg: var(--ui-subtle);
+  --bs-table-accent-bg: transparent;
+  --bs-table-color: var(--ui-ink);
+  --bs-table-border-color: var(--ui-line);
+  color: var(--ui-ink);
+  border-color: var(--ui-line);
+}
+
+.dark-theme .dashboard-shell :is(.form-control, .form-select, .input-group-text) {
+  background-color: var(--ui-bg);
+  color: var(--ui-ink);
+  border-color: var(--ui-line);
+}
+
+.dark-theme .dashboard-shell :is(.form-control, .form-select):disabled,
+.dark-theme .dashboard-shell .form-control[readonly] {
+  background-color: var(--ui-subtle);
+}
+
+.dark-theme .dashboard-shell :is(.text-muted, .text-secondary) { color: var(--ui-muted) !important; }
+.dark-theme .dashboard-shell .form-control::placeholder { color: var(--ui-muted) !important; opacity: 1 !important; }
+.dark-theme .dashboard-shell .select2-selection__placeholder { color: var(--ui-muted) !important; }
+
+.dark-theme .dashboard-shell :is(.dropdown-menu, .modal-content, .offcanvas, .page-link),
+.dark-theme .select2-container--default :is(.select2-selection--single, .select2-dropdown, .select2-search__field) {
+  background: var(--ui-surface);
+  color: var(--ui-ink);
+  border-color: var(--ui-line);
+}
+
+.dark-theme .dashboard-shell .dropdown-item,
+.dark-theme .select2-container--default .select2-selection--single .select2-selection__rendered { color: var(--ui-ink); }
+
+.dark-theme .dashboard-shell .dropdown-item:hover,
+.dark-theme .dashboard-shell .page-link:hover,
+.dark-theme .select2-container--default .select2-results__option--selected {
+  background: var(--ui-subtle);
+  color: var(--ui-ink);
+}
+
+.dark-theme .dashboard-shell .page-item.active .page-link,
+.dark-theme .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
+  border-color: #09645e;
+  background: #09645e;
+  color: #fff;
+}
+
+.dark-theme .dashboard-shell .page-item.disabled .page-link { color: var(--ui-muted); }
+.dark-theme .dashboard-shell .btn-close { filter: invert(1); }
+.dark-theme .dashboard-shell .apexcharts-text { fill: var(--ui-muted); }
+.dark-theme .dashboard-shell .apexcharts-gridline { stroke: var(--ui-line); }

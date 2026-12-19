@@ -1,0 +1,47 @@
+# =============================================================================
+#  WeighHub — fleet override
+#
+#  Merged on top of docker-compose.yml by the fleet provisioner:
+#    docker compose -f docker-compose.yml -f docker-compose.fleet.yml \
+#      --env-file .env -p weighhub up -d --force-recreate
+#
+#  What it adds
+#    * pinned image tags (FLEET_IMAGE_TAG = git sha) for app/web
+#    * fleet.managed / fleet.slug labels so the janitor and teardown find them
+#    * hard resource caps and json-file log caps
+#
+#  The base file already carries the same log caps so a manual `docker compose
+#  up` cannot fill the disk; they are repeated here because this file is the
+#  contract the fleet's janitor reads.
+#
+#  No `build:` block here on purpose: the fleet builds through the base file.
+# =============================================================================
+
+services:
+  app:
+    image: weighhub/app:${FLEET_IMAGE_TAG:-latest}
+    labels:
+      fleet.managed: "true"
+      fleet.slug: "weighhub"
+    mem_limit: 768m
+    cpus: 0.75
+    pids_limit: 160
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  web:
+    image: weighhub/web:${FLEET_IMAGE_TAG:-latest}
+    labels:
+      fleet.managed: "true"
+      fleet.slug: "weighhub"
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 64
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
