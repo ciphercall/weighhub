@@ -26,6 +26,11 @@ FROM php:${PHP_VERSION}-cli-bookworm AS vendor
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
+# Composer needs unzip (or the zip extension) to unpack dist archives.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends unzip git \
+    && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 
 # composer.lock only requires extensions that ship built into the official PHP
