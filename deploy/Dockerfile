@@ -72,7 +72,7 @@ LABEL org.opencontainers.image.title="weighhub/app" \
 #   intl       Laravel validation + number formatting
 #   bcmath     framework + weighbridge arithmetic helpers
 #   exif       image metadata
-#   opcache    production opcode cache
+#   opcache    production opcode cache (built into the PHP 8.5 image; not compiled)
 #   pcntl/posix  process signals for console/queue tooling
 RUN set -eux; \
     apt-get update; \
@@ -82,7 +82,7 @@ RUN set -eux; \
         ca-certificates; \
     docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp; \
     docker-php-ext-install -j"$(nproc)" \
-        pdo_pgsql gd zip intl bcmath exif opcache pcntl posix; \
+        pdo_pgsql gd zip intl bcmath exif pcntl posix; \
     apt-get clean; \
     rm -rf /var/lib/apt/lists/*
 
